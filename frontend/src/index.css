@@ -22,10 +22,12 @@ h1 { margin: 0 0 8px; font-size: 2rem; }
 }
 
 .card {
+  box-sizing: border-box;        /* padding and border count inside the width */
   background: #fff;
   border: 3px solid #000;
   border-radius: 12px;
   padding: 16px;
+  min-width: 0;                  /* lets the card shrink inside the grid */
 }
 .card.critical {                             /* the red highlight (above 90%) */
   background: #b00000;
@@ -53,9 +55,10 @@ h1 { margin: 0 0 8px; font-size: 2rem; }
 
 .details { margin: 10px 0 14px; }
 
-.update-row { display: flex; gap: 8px; }
+.update-row { display: flex; flex-wrap: wrap; gap: 8px; }   /* wrap when too narrow */
 input {
-  width: 80px;
+   width: 70px;
+  box-sizing: border-box;
   padding: 8px;
   font-size: 1rem;
   border: 2px solid #000;
